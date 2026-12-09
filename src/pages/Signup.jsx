@@ -64,7 +64,7 @@ export default function Signup() {
 
       if (result.success && result.user) {
         const from = location.state?.from;
-        navigate(from ? `${from.pathname}${from.search}${from.hash}` : `/profile?userId=${result.user.id}`, { replace: true });
+        navigate(from ? `${from.pathname}${from.search}${from.hash}` : '/dashboard', { replace: true });
       } else {
         setErrors(result.errors || { form: 'Registration failed. Please check your information.' });
       }
