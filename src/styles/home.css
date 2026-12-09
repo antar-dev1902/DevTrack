@@ -110,13 +110,15 @@
 }
 
 /* ===== Process steps ===== */
-.process-section .container {
+.process-section .container,
+.reviews-section .container {
   max-width: 1440px;
   padding-inline: var(--sp-5);
 }
 
 @media (max-width: 640px) {
-  .process-section .container {
+  .process-section .container,
+  .reviews-section .container {
     padding-inline: var(--sp-4);
   }
 }
@@ -137,7 +139,8 @@
   margin-bottom: var(--sp-5);
 }
 
-.process-panel .section-heading h2 {
+.process-panel .section-heading h2,
+.reviews-panel .section-heading h2 {
   margin-top: 0;
 }
 
@@ -215,6 +218,100 @@
 
   .process-step-description {
     font-size: 15px;
+  }
+}
+
+/* ===== Learner reviews ===== */
+.reviews-section {
+  padding: var(--sp-4) 0 var(--sp-5);
+}
+
+.reviews-panel {
+  padding: clamp(20px, 3vw, 32px);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.reviews-panel .section-heading {
+  max-width: none;
+  margin-bottom: var(--sp-5);
+}
+
+.reviews-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--border);
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.review + .review {
+  padding-left: var(--sp-5);
+  border-left: 1px solid var(--border);
+}
+
+.review-rating {
+  color: var(--accent);
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.review-quote {
+  flex: 1;
+  margin: var(--sp-3) 0 var(--sp-5);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.review-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.review-author strong {
+  font-size: 15px;
+}
+
+.review-role {
+  display: block;
+  margin-top: var(--sp-1);
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 760px) {
+  .reviews-list {
+    grid-template-columns: 1fr;
+  }
+
+  .review + .review {
+    padding-top: var(--sp-5);
+    padding-left: 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
   }
 }
 
