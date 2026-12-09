@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import Icon from '../components/icons/ImageIcon.jsx';
 import { useAuth } from '../context/AuthContext.js';
 import { EMAIL_REGEX } from '../services/authService.js';
@@ -7,6 +7,7 @@ import '../styles/login.css';
 
 export default function Signup() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { signup } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -62,7 +63,8 @@ export default function Signup() {
       });
 
       if (result.success && result.user) {
-        navigate(`/profile?userId=${result.user.id}`);
+        const from = location.state?.from;
+        navigate(from ? `${from.pathname}${from.search}${from.hash}` : `/profile?userId=${result.user.id}`, { replace: true });
       } else {
         setErrors(result.errors || { form: 'Registration failed. Please check your information.' });
       }
@@ -188,7 +190,7 @@ export default function Signup() {
           </form>
 
           <p className="login-footnote">
-            Already have an account? <Link to="/login" className="login-link">Log in</Link>
+            Already have an account? <Link to="/login" state={location.state} className="login-link">Log in</Link>
           </p>
         </div>
       </div>

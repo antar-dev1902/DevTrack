@@ -22,13 +22,6 @@ export default function Profile() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Route protection: redirect to login if not authenticated
-  useEffect(() => {
-    if (!user) {
-      navigate('/login', { replace: true });
-    }
-  }, [user, navigate]);
-
   // Authorization check: prevent unauthorized profile access via URL manipulation
   useEffect(() => {
     if (user) {
