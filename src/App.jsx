@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
 import Home from './pages/Home.jsx';
 import LearnRoadmap from './pages/LearnRoadmap.jsx';
 import Projects from './pages/Projects.jsx';
@@ -18,14 +19,16 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/skills" element={<LearnRoadmap />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:id" element={<ProjectDetails />} />
-          <Route path="/hackerhub" element={<HackerHub />} />
-          <Route path="/hackerhub/:id" element={<HackathonDetails />} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />
-          <Route path="/profile" element={<Profile />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/skills" element={<LearnRoadmap />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:id" element={<ProjectDetails />} />
+            <Route path="/hackerhub" element={<HackerHub />} />
+            <Route path="/hackerhub/:id" element={<HackathonDetails />} />
+            <Route path="/profile" element={<Profile />} />
+          </Route>
         </Routes>
       </main>
       <Footer />
