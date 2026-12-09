@@ -11,3 +11,20 @@
 .dashboard-header p {
   font-size: 15px;
 }
+
+.dashboard-projects {
+  padding-bottom: 40px;
+}
+
+.dashboard-projects-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dashboard-projects-header h2 {
+  font-size: 24px;
+}
