@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import Icon from '../components/icons/ImageIcon.jsx';
 import { useAuth } from '../context/AuthContext.js';
 import { EMAIL_REGEX } from '../services/authService.js';
@@ -7,6 +7,7 @@ import '../styles/login.css';
 
 export default function Login() {
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -44,7 +45,8 @@ export default function Login() {
     try {
       const result = await login({ email: email.trim(), password });
       if (result.success && result.user) {
-        navigate(`/profile?userId=${result.user.id}`);
+        const from = location.state?.from;
+        navigate(from ? `${from.pathname}${from.search}${from.hash}` : `/profile?userId=${result.user.id}`, { replace: true });
       } else {
         setErrors(result.errors || { form: 'Authentication failed. Please try again.' });
       }
@@ -126,7 +128,7 @@ export default function Login() {
           </form>
 
           <p className="login-footnote">
-            Don&apos;t have an account? <Link to="/signup" className="login-link">Sign up</Link>
+            Don&apos;t have an account? <Link to="/signup" state={location.state} className="login-link">Sign up</Link>
           </p>
         </div>
       </div>
