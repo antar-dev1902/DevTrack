@@ -1,0 +1,13 @@
+.dashboard-page {
+  padding-top: 40px;
+}
+
+.dashboard-header h1 {
+  margin: 16px 0 12px;
+  font-size: clamp(28px, 4vw, 38px);
+  overflow-wrap: anywhere;
+}
+
+.dashboard-header p {
+  font-size: 15px;
+}

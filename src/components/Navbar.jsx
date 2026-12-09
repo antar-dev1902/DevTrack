@@ -3,8 +3,8 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import Icon from './icons/ImageIcon.jsx';
 import { useAuth } from '../context/AuthContext.js';
 
-const links = [
-  { to: '/', label: 'Home' },
+const workspaceLinks = [
+  { to: '/dashboard', label: 'Dashboard' },
   { to: '/skills', label: 'Skills' },
   { to: '/projects', label: 'Projects' },
   { to: '/hackerhub', label: 'HackerHub' },
@@ -15,6 +15,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
+  const links = isAuthenticated ? workspaceLinks : [{ to: '/', label: 'Home' }];
 
   const handleLogout = () => {
     logout();
@@ -25,7 +26,7 @@ export default function Navbar() {
   return (
     <header className="navbar">
       <div className="container navbar-inner">
-        <NavLink to="/" className="navbar-brand" onClick={() => setOpen(false)}>
+        <NavLink to={isAuthenticated ? '/dashboard' : '/'} className="navbar-brand" onClick={() => setOpen(false)}>
           <span className="navbar-brand-mark">
             <Icon name="code" size={18} />
           </span>

@@ -20,7 +20,8 @@ npm run preview
 
 ## Pages
 
-- **Home** — the landing page: hero with a developer workspace illustration, the "Learn. Build. Compete. Grow." journey section, and the 5-step "How DevTrack works" walkthrough.
+- **Home** — the public landing page for logged-out visitors, with the hero, developer journey and "How DevTrack works" walkthrough.
+- **Dashboard** — the protected landing page after login, with learning progress, XP, a resume link and the learning-goal card.
 - **Learn & Roadmap** — the core feature. Pick a developer path, see the roadmap, click a skill to see its modules, resources, and related project — then mark it complete to earn **+50 XP**.
 - **Projects** — search/filter your projects, add new ones (with a live task-list builder), and check off tasks on a project's detail page. Finishing every task on a project awards **+100 XP**, once.
 - **HackerHub** — browse hackathons and opportunities with search and category filters.
@@ -45,27 +46,29 @@ State has one owner for each responsibility:
 
 | State | Owner | Used by |
 | --- | --- | --- |
-| Completed skills | Redux `progress` slice | Skills, Home, Profile |
-| Projects and tasks | Redux `projects` slice | Projects, project details, Home, Profile |
-| XP and completion counts | Redux selectors, calculated from completion | Home, Profile |
-| Preferred developer path and learning goal | `LearningPreferencesProvider`, accessed with `useLearningPreferences()` | Home, Skills |
+| Completed skills | Redux `progress` slice | Skills, Dashboard, Profile |
+| Projects and tasks | Redux `projects` slice | Projects, project details, Dashboard, Profile |
+| XP and completion counts | Redux selectors, calculated from completion | Dashboard, Profile |
+| Preferred developer path and learning goal | `LearningPreferencesProvider`, accessed with `useLearningPreferences()` | Dashboard, Skills |
 | Form drafts, validation errors, open dialogs, search text | Local `useState` | The component displaying the UI |
 | Skill being viewed | Skills URL query, e.g. `/skills?skill=fe-react` | Skills and resume links |
 
 `main.jsx` wraps the app with React-Redux's `Provider` and `LearningPreferencesProvider`. `App.jsx` handles routes; it no longer owns progress or project state.
 
+`GuestRoute` allows Home, Login and Signup only while logged out; signed-in visitors to Home are redirected to Dashboard. `ProtectedRoute` requires login for Dashboard, Skills, Projects, HackerHub, Profile and detail pages. Login and Signup preserve a requested protected URL; otherwise they open Dashboard. Logging out returns to Login, with Home available in the navbar.
+
 Clicking **Mark Skill Complete** dispatches `skillCompleted(skillId)`. The progress reducer adds a known skill only once. Selectors calculate skill XP, project XP, and the total. Project actions are `projectAdded`, `projectUpdated`, `projectDeleted`, and `projectTaskToggled`. Redux DevTools is enabled in development.
 
-Choosing a path calls Context's `setPreferredPath()`. Saving the validated learning-goal form calls `saveGoal()`. The goal and preferred path appear on Home as well as Skills. Goal completion is derived from Redux's completed skills; Context does not maintain a duplicate completion flag. `clearGoal()` removes the goal while preserving the preferred path.
+Choosing a path calls Context's `setPreferredPath()`. Saving the validated learning-goal form calls `saveGoal()`. The goal and preferred path appear on Dashboard as well as Skills. Goal completion is derived from Redux's completed skills; Context does not maintain a duplicate completion flag. `clearGoal()` removes the goal while preserving the preferred path.
 
 The Redux migration reads the existing `devtrack_skills` and `devtrack_projects` keys without resetting valid saved progress, including empty arrays. `devtrack_xp` remains an inspectable mirror, never an XP source. Context uses a separate `devtrack_learning_preferences` key. State updates continue in memory when storage is blocked or full.
 
 ### Evaluation walkthrough
 
-1. Choose Backend on Skills, then open Home: its learning card shows Backend.
+1. Log in, choose Backend on Skills, then open Dashboard: its learning card shows Backend.
 2. Set a skill and a target date using **Set learning goal**. The same goal appears on both pages and survives a refresh.
 3. Submit an empty or past target date to demonstrate field validation and accessible error feedback.
-4. Complete the goal's skill: the goal displays **Completed**, and total XP increases by 50 on Home and Profile.
+4. Complete the goal's skill: the goal displays **Completed**, and total XP increases by 50 on Dashboard and Profile.
 5. Create a project, edit it, and toggle its tasks. Completing every task contributes 100 XP; unchecking a task removes that contribution.
 6. Inspect the named progress/project actions and state changes in Redux DevTools.
 
