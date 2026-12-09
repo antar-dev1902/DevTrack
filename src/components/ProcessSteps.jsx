@@ -35,30 +35,30 @@ const steps = [
 
 export default function ProcessSteps() {
   return (
-    <section className="section section-tight">
+    <section className="process-section" aria-labelledby="process-title">
       <div className="container">
-        <div className="section-heading">
-          <span className="eyebrow">How it works</span>
-          <h2>How DevTrack works</h2>
-          <p>
-            Five steps from picking a path to watching your progress compound.
-          </p>
-        </div>
+        <div className="process-panel">
+          <header className="section-heading">
+            <h2 id="process-title">How DevTrack works</h2>
+            <p>
+              Five steps from picking a path to watching your progress compound.
+            </p>
+          </header>
 
-        <div className="process-steps">
-          {steps.map((step, i) => (
-            <div key={step.number} className="step-card fade-up" style={{ animationDelay: `${i * 0.1}s` }}>
-              <div className="step-card-top">
-                <span className="step-card-number">{step.number}</span>
-                <span className="step-card-icon">
-                  <Icon name={step.icon} size={20} />
-                </span>
-              </div>
-              <h3 className="step-card-title">{step.title}</h3>
-              <p className="step-card-desc">{step.description}</p>
-              {i < steps.length - 1 && <span className="step-card-arrow"><Icon name="arrowRight" size={16} /></span>}
-            </div>
-          ))}
+          <ol className="process-steps">
+            {steps.map((step) => (
+              <li key={step.number} className="process-step">
+                <div className="process-step-marker" aria-hidden="true">
+                  <span className="process-step-number">{step.number}</span>
+                  <span className="process-step-icon">
+                    <Icon name={step.icon} size={24} />
+                  </span>
+                </div>
+                <h3 className="process-step-title">{step.title}</h3>
+                <p className="process-step-description">{step.description}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 import Hero from '../components/Hero.jsx';
 import ProcessSteps from '../components/ProcessSteps.jsx';
-import CTASection from '../components/CTASection.jsx';
+import Reviews from '../components/Reviews.jsx';
 import '../styles/home.css';
 
 export default function Home() {
@@ -8,7 +8,7 @@ export default function Home() {
     <>
       <Hero />
       <ProcessSteps />
-      <CTASection />
+      <Reviews />
     </>
   );
 }
