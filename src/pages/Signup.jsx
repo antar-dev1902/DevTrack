@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import Icon from '../components/icons/ImageIcon.jsx';
 import { useAuth } from '../context/AuthContext.js';
-import { EMAIL_REGEX } from '../services/authService.js';
 import '../styles/login.css';
 
 export default function Signup() {
@@ -14,64 +13,16 @@ export default function Signup() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errors, setErrors] = useState({});
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const validate = () => {
-    const errs = {};
-    if (!name.trim()) {
-      errs.name = 'Full name is required.';
-    }
-
-    if (!email.trim()) {
-      errs.email = 'Email is required.';
-    } else if (!EMAIL_REGEX.test(email.trim())) {
-      errs.email = 'Please enter a valid email address.';
-    }
-
-    if (!password.trim()) {
-      errs.password = 'Password is required.';
-    } else if (password.length < 6) {
-      errs.password = 'Password must be at least 6 characters.';
-    }
-
-    if (!confirmPassword.trim()) {
-      errs.confirmPassword = 'Confirm password is required.';
-    } else if (password !== confirmPassword) {
-      errs.confirmPassword = 'Passwords do not match.';
-    }
-    return errs;
-  };
-
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    if (isSubmitting) return;
+    const result = signup({ name, email, password, confirmPassword });
 
-    const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
-      return;
-    }
-    setErrors({});
-    setIsSubmitting(true);
-
-    try {
-      const result = await signup({
-        name: name.trim(),
-        email: email.trim(),
-        password,
-        confirmPassword,
-      });
-
-      if (result.success && result.user) {
-        const from = location.state?.from;
-        navigate(from ? `${from.pathname}${from.search}${from.hash}` : '/dashboard', { replace: true });
-      } else {
-        setErrors(result.errors || { form: 'Registration failed. Please check your information.' });
-      }
-    } catch (err) {
-      setErrors({ form: err.message || 'An error occurred during registration. Please try again.' });
-    } finally {
-      setIsSubmitting(false);
+    if (result.success && result.user) {
+      const from = location.state?.from;
+      navigate(from ? `${from.pathname}${from.search}${from.hash}` : '/dashboard', { replace: true });
+    } else {
+      setErrors(result.errors || { form: 'Registration failed. Please check your information.' });
     }
   };
 
@@ -108,7 +59,6 @@ export default function Signup() {
                   if (errors.name || errors.form) setErrors((prev) => ({ ...prev, name: '', form: '' }));
                 }}
                 autoComplete="name"
-                disabled={isSubmitting}
               />
               {errors.name && (
                 <p className="login-error" style={{ marginTop: '4px', marginBottom: 0 }}>
@@ -130,7 +80,6 @@ export default function Signup() {
                   if (errors.email || errors.form) setErrors((prev) => ({ ...prev, email: '', form: '' }));
                 }}
                 autoComplete="email"
-                disabled={isSubmitting}
               />
               {errors.email && (
                 <p className="login-error" style={{ marginTop: '4px', marginBottom: 0 }}>
@@ -152,7 +101,6 @@ export default function Signup() {
                   if (errors.password || errors.form) setErrors((prev) => ({ ...prev, password: '', form: '' }));
                 }}
                 autoComplete="new-password"
-                disabled={isSubmitting}
               />
               {errors.password && (
                 <p className="login-error" style={{ marginTop: '4px', marginBottom: 0 }}>
@@ -174,7 +122,6 @@ export default function Signup() {
                   if (errors.confirmPassword || errors.form) setErrors((prev) => ({ ...prev, confirmPassword: '', form: '' }));
                 }}
                 autoComplete="new-password"
-                disabled={isSubmitting}
               />
               {errors.confirmPassword && (
                 <p className="login-error" style={{ marginTop: '4px', marginBottom: 0 }}>
@@ -183,8 +130,8 @@ export default function Signup() {
               )}
             </div>
 
-            <button type="submit" className="btn btn-primary login-submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Creating Account...' : 'Create Account'}
+            <button type="submit" className="btn btn-primary login-submit">
+              Create Account
               <Icon name="arrowRight" size={15} />
             </button>
           </form>
