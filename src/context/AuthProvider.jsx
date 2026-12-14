@@ -1,68 +1,44 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useMemo, useCallback } from 'react';
 import { AuthContext } from './AuthContext.js';
-import {
-  getCurrentUser,
-  loginUser,
-  registerUser,
-  logoutUser,
-  getStorage,
-} from '../services/authService.js';
+import { useLocalStorage } from '../hooks/useLocalStorage.js';
+import { registerUser, loginUser } from '../services/authService.js';
 
 export default function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => getCurrentUser());
-  const [loading, setLoading] = useState(false);
+  const [users, setUsers] = useLocalStorage('devtrack_users', []);
+  const [user, setUser] = useLocalStorage('devtrack_current_user', null);
 
-  useEffect(() => {
-    const handleStorageChange = () => {
-      setUser(getCurrentUser());
-    };
-    if (typeof window !== 'undefined') {
-      window.addEventListener('storage', handleStorageChange);
-      return () => window.removeEventListener('storage', handleStorageChange);
-    }
-  }, []);
+  const userList = useMemo(() => (Array.isArray(users) ? users : []), [users]);
 
-  const login = useCallback(async ({ email, password }) => {
-    setLoading(true);
-    try {
-      const result = await loginUser({ email, password }, getStorage());
-      if (result.success && result.user) {
-        setUser(result.user);
-      }
-      return result;
-    } finally {
-      setLoading(false);
+  const login = useCallback((credentials) => {
+    const result = loginUser(credentials, userList);
+    if (result.success) {
+      setUser(result.user);
     }
-  }, []);
+    return result;
+  }, [userList, setUser]);
 
-  const signup = useCallback(async ({ name, email, password, confirmPassword }) => {
-    setLoading(true);
-    try {
-      const result = await registerUser({ name, email, password, confirmPassword }, getStorage());
-      if (result.success && result.user) {
-        setUser(result.user);
-      }
-      return result;
-    } finally {
-      setLoading(false);
+  const signup = useCallback((details) => {
+    const result = registerUser(details, userList);
+    if (result.success) {
+      setUsers([...userList, result.account]);
+      setUser(result.user);
     }
-  }, []);
+    return result;
+  }, [userList, setUsers, setUser]);
 
   const logout = useCallback(() => {
-    logoutUser(getStorage());
     setUser(null);
-  }, []);
+  }, [setUser]);
 
   const value = useMemo(
     () => ({
       user,
       isAuthenticated: Boolean(user),
-      loading,
       login,
       signup,
       logout,
     }),
-    [user, loading, login, signup, logout],
+    [user, login, signup, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
