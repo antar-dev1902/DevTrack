@@ -1,8 +1,15 @@
 export default {
-  testEnvironment: 'node',
+  testEnvironment: 'jsdom',
   roots: ['<rootDir>/src', '<rootDir>/tests'],
+  setupFilesAfterEnv: ['<rootDir>/tests/setup.js'],
   transform: {
     '^.+\\.[jt]sx?$': 'babel-jest',
   },
-  testMatch: ['<rootDir>/tests/auth.test.js'],
+  testMatch: [
+    '<rootDir>/tests/auth.test.js',
+    '<rootDir>/tests/skills.test.jsx',
+  ],
+  moduleNameMapper: {
+    '\\.(css|svg|webp)$': '<rootDir>/tests/fileMock.cjs',
+  },
 };
