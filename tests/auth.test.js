@@ -1,120 +1,215 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
 import { registerUser, loginUser } from '../src/services/authService.js';
 
-test('1. Register a new user with valid information', () => {
-  const regResult = registerUser(
-    {
-      name: 'Taylor Swift',
-      email: 'taylor@example.com',
-      password: 'password123',
-      confirmPassword: 'password123',
-    },
-    [],
-  );
+describe('Authentication Service (authService)', () => {
+  let registeredUsers;
 
-  assert.equal(regResult.success, true);
-  assert.equal(regResult.user.name, 'Taylor Swift');
-  assert.equal(regResult.user.email, 'taylor@example.com');
-  assert.equal(regResult.user.password, undefined);
-  assert.equal(regResult.account.password, 'password123');
-});
+  beforeEach(() => {
+    registeredUsers = [];
+  });
 
-test('2. Duplicate email registration is rejected (case-insensitive)', () => {
-  const first = registerUser(
-    {
-      name: 'Taylor Swift',
-      email: 'taylor@example.com',
-      password: 'password123',
-      confirmPassword: 'password123',
-    },
-    [],
-  );
+  describe('User Registration', () => {
+    test('registers a new user with valid information', () => {
+      const regResult = registerUser(
+        {
+          name: 'Taylor Swift',
+          email: 'taylor@example.com',
+          password: 'password123',
+          confirmPassword: 'password123',
+        },
+        registeredUsers,
+      );
 
-  const dupResult = registerUser(
-    {
-      name: 'Taylor S.',
-      email: 'TAYLOR@EXAMPLE.COM',
-      password: 'password456',
-      confirmPassword: 'password456',
-    },
-    [first.account],
-  );
+      expect(regResult.success).toBe(true);
+      expect(regResult.user.name).toBe('Taylor Swift');
+      expect(regResult.user.email).toBe('taylor@example.com');
+      expect(regResult.user.password).toBeUndefined();
+      expect(regResult.account).toEqual({
+        ...regResult.user,
+        password: 'password123',
+      });
+    });
 
-  assert.equal(dupResult.success, false);
-  assert.match(dupResult.errors.email, /already exists/i);
-});
+    test('rejects duplicate email registration', () => {
+      const first = registerUser(
+        {
+          name: 'Taylor Swift',
+          email: 'taylor@example.com',
+          password: 'password123',
+          confirmPassword: 'password123',
+        },
+        registeredUsers,
+      );
+      registeredUsers.push(first.account);
 
-test('3. Log in with an unknown email is rejected', () => {
-  const loginResult = loginUser(
-    {
-      email: 'nonexistent@example.com',
-      password: 'password123',
-    },
-    [],
-  );
+      const dupResult = registerUser(
+        {
+          name: 'Taylor Duplicate',
+          email: 'taylor@example.com',
+          password: 'password456',
+          confirmPassword: 'password456',
+        },
+        registeredUsers,
+      );
 
-  assert.equal(loginResult.success, false);
-  assert.match(loginResult.errors.form, /No account found/i);
-});
+      expect(dupResult.success).toBe(false);
+      expect(dupResult.errors.email).toBeDefined();
+      expect(dupResult.errors.email).toMatch(/already exists/i);
+    });
 
-test('4. Log in with an incorrect password is rejected', () => {
-  const reg = registerUser(
-    {
-      name: 'Taylor Swift',
-      email: 'taylor@example.com',
-      password: 'correctPassword',
-      confirmPassword: 'correctPassword',
-    },
-    [],
-  );
+    test('enforces case-insensitive email validation during registration', () => {
+      const first = registerUser(
+        {
+          name: 'Taylor Swift',
+          email: 'taylor@example.com',
+          password: 'password123',
+          confirmPassword: 'password123',
+        },
+        registeredUsers,
+      );
+      registeredUsers.push(first.account);
 
-  const wrongPwResult = loginUser(
-    {
-      email: 'taylor@example.com',
-      password: 'wrongPassword',
-    },
-    [reg.account],
-  );
+      const dupResult = registerUser(
+        {
+          name: 'Taylor S.',
+          email: 'TAYLOR@EXAMPLE.COM',
+          password: 'password456',
+          confirmPassword: 'password456',
+        },
+        registeredUsers,
+      );
 
-  assert.equal(wrongPwResult.success, false);
-  assert.match(wrongPwResult.errors.form, /Incorrect password/i);
-});
+      expect(dupResult.success).toBe(false);
+      expect(dupResult.errors.email).toBeDefined();
+      expect(dupResult.errors.email).toMatch(/already exists/i);
+    });
+  });
 
-test('5. Log in with correct credentials succeeds (case-insensitive email) without exposing password', () => {
-  const reg = registerUser(
-    {
-      name: 'Morgan Freeman',
-      email: 'morgan@example.com',
-      password: 'securePassword99',
-      confirmPassword: 'securePassword99',
-    },
-    [],
-  );
+  describe('Registration Field Validation', () => {
+    test('rejects empty name', () => {
+      const emptyName = registerUser(
+        {
+          name: '',
+          email: 'test@example.com',
+          password: 'password123',
+          confirmPassword: 'password123',
+        },
+        registeredUsers,
+      );
 
-  const loginResult = loginUser(
-    {
-      email: 'MORGAN@EXAMPLE.COM',
-      password: 'securePassword99',
-    },
-    [reg.account],
-  );
+      expect(emptyName.success).toBe(false);
+      expect(emptyName.errors).toEqual({ name: 'Full name is required.' });
+    });
 
-  assert.equal(loginResult.success, true);
-  assert.equal(loginResult.user.name, 'Morgan Freeman');
-  assert.equal(loginResult.user.password, undefined);
-});
+    test('rejects invalid email format', () => {
+      const badEmail = registerUser(
+        {
+          name: 'Bob',
+          email: 'notanemail',
+          password: 'password123',
+          confirmPassword: 'password123',
+        },
+        registeredUsers,
+      );
 
-test('6. Field validation errors are clear and accurate', () => {
-  const emptyName = registerUser({ name: '', email: 'test@example.com', password: 'password123', confirmPassword: 'password123' });
-  assert.equal(emptyName.errors.name, 'Full name is required.');
+      expect(badEmail.success).toBe(false);
+      expect(badEmail.errors.email).toBe('Please enter a valid email address.');
+    });
 
-  const badEmail = registerUser({ name: 'Bob', email: 'notanemail', password: 'password123', confirmPassword: 'password123' });
-  assert.equal(badEmail.errors.email, 'Please enter a valid email address.');
+    test('rejects short password (< 6 characters)', () => {
+      const shortPw = registerUser(
+        {
+          name: 'Bob',
+          email: 'bob@example.com',
+          password: '123',
+          confirmPassword: '123',
+        },
+        registeredUsers,
+      );
 
-  const shortPw = registerUser({ name: 'Bob', email: 'bob@example.com', password: '123', confirmPassword: '123' });
-  assert.equal(shortPw.errors.password, 'Password must be at least 6 characters.');
+      expect(shortPw.success).toBe(false);
+      expect(shortPw.errors.password).toBe('Password must be at least 6 characters.');
+    });
 
-  const mismatch = registerUser({ name: 'Bob', email: 'bob@example.com', password: 'password123', confirmPassword: 'differentPassword' });
-  assert.equal(mismatch.errors.confirmPassword, 'Passwords do not match.');
+    test('rejects password confirmation mismatch', () => {
+      const mismatch = registerUser(
+        {
+          name: 'Bob',
+          email: 'bob@example.com',
+          password: 'password123',
+          confirmPassword: 'differentPassword',
+        },
+        registeredUsers,
+      );
+
+      expect(mismatch.success).toBe(false);
+      expect(mismatch.errors.confirmPassword).toBe('Passwords do not match.');
+    });
+  });
+
+  describe('User Login', () => {
+    test('rejects login with an unknown email', () => {
+      const loginResult = loginUser(
+        {
+          email: 'nonexistent@example.com',
+          password: 'password123',
+        },
+        registeredUsers,
+      );
+
+      expect(loginResult.success).toBe(false);
+      expect(loginResult.errors.form).toBeDefined();
+      expect(loginResult.errors.form).toMatch(/No account found/i);
+    });
+
+    test('rejects login with an incorrect password', () => {
+      const reg = registerUser(
+        {
+          name: 'Taylor Swift',
+          email: 'taylor@example.com',
+          password: 'correctPassword',
+          confirmPassword: 'correctPassword',
+        },
+        registeredUsers,
+      );
+      registeredUsers.push(reg.account);
+
+      const wrongPwResult = loginUser(
+        {
+          email: 'taylor@example.com',
+          password: 'wrongPassword',
+        },
+        registeredUsers,
+      );
+
+      expect(wrongPwResult.success).toBe(false);
+      expect(wrongPwResult.errors.form).toBeDefined();
+      expect(wrongPwResult.errors.form).toMatch(/Incorrect password/i);
+    });
+
+    test('logs in with correct credentials (case-insensitive email) and does not expose password', () => {
+      const reg = registerUser(
+        {
+          name: 'Morgan Freeman',
+          email: 'morgan@example.com',
+          password: 'securePassword99',
+          confirmPassword: 'securePassword99',
+        },
+        registeredUsers,
+      );
+      registeredUsers.push(reg.account);
+
+      const loginResult = loginUser(
+        {
+          email: 'MORGAN@EXAMPLE.COM',
+          password: 'securePassword99',
+        },
+        registeredUsers,
+      );
+
+      expect(loginResult.success).toBe(true);
+      expect(loginResult.user.name).toBe('Morgan Freeman');
+      expect(loginResult.user.email).toBe('morgan@example.com');
+      expect(loginResult.user.password).toBeUndefined();
+    });
+  });
 });
