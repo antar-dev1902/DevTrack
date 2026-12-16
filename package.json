@@ -8,9 +8,9 @@
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "npm run test:jest && npm run test:node",
+    "test": "npm run test:jest",
     "test:jest": "jest --runInBand",
-    "test:node": "node --test tests/hackathons.test.js tests/hackathonPagination.test.js"
+    "test:hackathons": "jest --runInBand tests/hackathonPagination.test.js tests/hackathons.test.js"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.13.0",
