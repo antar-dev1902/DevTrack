@@ -1,10 +1,13 @@
 services:
   - type: web
-    name: devtrack-api
+    name: devtrack-api-antar1902
     runtime: node
     plan: free
-    buildCommand: npm install
+    buildCommand: npm ci --omit=dev
     startCommand: npm start
+    healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
-        value: 20
+        value: "24"
+      - key: FRONTEND_ORIGIN
+        value: https://dev-track-sooty.vercel.app
