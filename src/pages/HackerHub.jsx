@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import Icon from '../components/icons/ImageIcon.jsx';
 import SearchBar from '../components/SearchBar.jsx';
@@ -6,12 +7,10 @@ import HackathonCard from '../components/HackathonCard.jsx';
 import { fetchHackathons as fetchLocalHackathons } from '../services/hackathonsApi.js';
 import '../styles/hackerHub.css';
 
-// Public Hackalendar API endpoint (configurable via .env)
-const PRIMARY_API_URL =
-  import.meta.env.VITE_HACKATHONS_API_URL || 'https://hackalendar.com/api/events';
-const PROXY_API_URL = '/api/hackalendar';
+// GTM Hackathons API through Vite proxy
+const PROXY_API_URL = '/api/hackalendar/events';
 
-// Category options for filtering
+// Category options
 const categoryOptions = [
   { value: 'All', label: 'All Hackathons' },
   { value: 'Open', label: 'Open Hackathons' },
@@ -28,40 +27,55 @@ export default function HackerHub() {
   const [category, setCategory] = useState('All');
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Fetch real hackathon data from Hackalendar API on mount
+  // Fetch hackathons through the local Vite proxy
   const fetchHackathons = async () => {
     setLoading(true);
     setError(null);
 
     try {
-      let response;
-      try {
-        // Attempt 1: Fetch directly from the Hackalendar live API
-        response = await fetch(PRIMARY_API_URL);
-      } catch {
-        // Attempt 2: If browser blocks direct fetch, fallback to Vite local proxy
-        response = await fetch(PROXY_API_URL);
-      }
+      const response = await fetch(PROXY_API_URL);
 
       if (!response.ok) {
-        throw new Error(`Server returned status code: ${response.status}`);
+        throw new Error(`Server returned status: ${response.status}`);
       }
 
       const json = await response.json();
-      // Hackalendar returns { data: [ ... ], meta: { ... } }
+
+      console.log('API RESPONSE:', json);
+
+      // Extract events from supported response structures
       const list = Array.isArray(json)
         ? json
+        : Array.isArray(json.events)
+        ? json.events
         : Array.isArray(json.data)
         ? json.data
+        : Array.isArray(json.results)
+        ? json.results
+        : Array.isArray(json.hackathons)
+        ? json.hackathons
+        : Array.isArray(json.data?.events)
+        ? json.data.events
         : [];
 
+      console.log('TOTAL HACKATHONS:', list.length);
+
+      if (list.length === 0) {
+        throw new Error('No hackathon records found in API response.');
+      }
+
       setHackathons(list);
-    } catch {
+      setCurrentPage(1);
+    } catch (err) {
+      console.error('Hackathon fetch error:', err);
       try {
         const localHackathons = await fetchLocalHackathons();
         setHackathons(Array.isArray(localHackathons) ? localHackathons : []);
+        setCurrentPage(1);
       } catch {
-        setError('Unable to load live hackathons. Please check your internet connection or JSON Server.');
+        setError(
+          'Unable to load hackathons. Please check your API and proxy configuration.'
+        );
       }
     } finally {
       setLoading(false);
@@ -72,89 +86,140 @@ export default function HackerHub() {
     fetchHackathons();
   }, []);
 
-  // Determine simple status for each hackathon based on its dates
+  // Determine hackathon status using event dates
   const getHackathonCategory = (hackathon) => {
-    const startDateStr = hackathon.startAt || hackathon.start;
-    const endDateStr = hackathon.endAt || hackathon.end;
-    const deadlineStr = hackathon.registrationDeadline || hackathon.deadline;
+    const startDateStr =
+      hackathon.startAt ||
+      hackathon.start ||
+      hackathon.start_date;
+
+    const endDateStr =
+      hackathon.endAt ||
+      hackathon.end ||
+      hackathon.end_date;
+
+    const deadlineStr =
+      hackathon.registrationDeadline ||
+      hackathon.deadline ||
+      hackathon.registration_deadline;
 
     if (!startDateStr && !endDateStr) {
       return 'Status unavailable';
     }
 
     const now = new Date();
-    const startDate = startDateStr ? new Date(startDateStr) : null;
-    const endDate = endDateStr ? new Date(endDateStr) : null;
-    const deadline = deadlineStr ? new Date(deadlineStr) : null;
 
-    // If deadline has passed or event ended
-    if (deadline && !isNaN(deadline.getTime()) && deadline < now) {
+    const startDate = startDateStr
+      ? new Date(startDateStr)
+      : null;
+
+    const endDate = endDateStr
+      ? new Date(endDateStr)
+      : null;
+
+    const deadline = deadlineStr
+      ? new Date(deadlineStr)
+      : null;
+
+    // Check whether registration deadline has passed
+    if (
+      deadline &&
+      !isNaN(deadline.getTime()) &&
+      deadline < now
+    ) {
       return 'Closed';
     }
-    if (endDate && !isNaN(endDate.getTime()) && endDate < now) {
+
+    // Check whether event has ended
+    if (
+      endDate &&
+      !isNaN(endDate.getTime()) &&
+      endDate < now
+    ) {
       return 'Closed';
     }
 
-    if (startDate && !isNaN(startDate.getTime())) {
-      const diffInDays = Math.ceil((startDate - now) / (1000 * 60 * 60 * 24));
+    if (
+      startDate &&
+      !isNaN(startDate.getTime())
+    ) {
+      const diffInDays = Math.ceil(
+        (startDate - now) / (1000 * 60 * 60 * 24)
+      );
 
-      // If already started but not ended yet -> ongoing / open
-      if (diffInDays <= 0 && endDate && endDate >= now) {
+      if (
+        diffInDays <= 0 &&
+        endDate &&
+        !isNaN(endDate.getTime()) &&
+        endDate >= now
+      ) {
         return 'Open';
       }
 
-      // Starting within next 30 days -> actively open for registration
       if (diffInDays <= 30) {
         return 'Open';
       }
 
-      // Starting further out -> upcoming
       return 'Upcoming';
     }
 
     return 'Upcoming';
   };
 
-  // When user switches categories, reset to page 1
+  // Handle category changes
   const handleCategoryChange = (newCategory) => {
     setCategory(newCategory);
     setCurrentPage(1);
   };
 
-  // When user types in search bar, reset to page 1
+  // Handle search changes
   const handleSearchChange = (newQuery) => {
     setQuery(newQuery);
     setCurrentPage(1);
   };
 
-  // Filter hackathons by category and search text
+  // Filter hackathons by category and search query
   const filtered = hackathons.filter((h) => {
     const status = getHackathonCategory(h);
 
-    // Filter by Open or Upcoming
     if (category === 'Open' && status !== 'Open') {
       return false;
     }
+
     if (category === 'Upcoming' && status !== 'Upcoming') {
       return false;
     }
 
-    // Filter by search query
     const q = query.trim().toLowerCase();
+
     if (!q) return true;
 
-    const nameMatch = h.name && h.name.toLowerCase().includes(q);
-    const cityMatch = h.city && h.city.toLowerCase().includes(q);
-    const organizerMatch = h.organizer && h.organizer.toLowerCase().includes(q);
-    const descMatch = h.description && h.description.toLowerCase().includes(q);
+    const searchableText = [
+      h.name,
+      h.title,
+      h.city,
+      h.location,
+      h.organizer,
+      h.description,
+    ]
+      .filter((value) => typeof value === 'string')
+      .join(' ')
+      .toLowerCase();
 
-    return nameMatch || cityMatch || organizerMatch || descMatch;
+    return searchableText.includes(q);
   });
 
-  // Calculate pagination values
-  const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const currentHackathons = filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  // Pagination
+  const totalPages =
+    Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
+
+  const startIndex =
+    (currentPage - 1) * ITEMS_PER_PAGE;
+
+  const currentHackathons = filtered.slice(
+    startIndex,
+    startIndex + ITEMS_PER_PAGE
+  );
 
   const handlePrevPage = () => {
     if (currentPage > 1) {
@@ -171,14 +236,17 @@ export default function HackerHub() {
   return (
     <div className="hackerhub-page section">
       <div className="container">
+
         <div className="section-heading">
           <span className="eyebrow">
             <Icon name="trophy" size={14} />
             HackerHub
           </span>
+
           <h2>Find your next challenge.</h2>
+
           <p>
-            Explore live hackathons and developer competitions fetched directly from Hackalendar.
+            Explore live hackathons and developer competitions.
           </p>
         </div>
 
@@ -188,6 +256,7 @@ export default function HackerHub() {
             onChange={handleSearchChange}
             placeholder="Search hackathons by name, city, or organizer..."
           />
+
           <FilterBar
             options={categoryOptions}
             active={category}
@@ -195,7 +264,7 @@ export default function HackerHub() {
           />
         </div>
 
-        {/* 1. Loading State */}
+        {/* Loading State */}
         {loading && (
           <div className="empty-state card">
             <div className="loading-spinner"></div>
@@ -203,18 +272,23 @@ export default function HackerHub() {
           </div>
         )}
 
-        {/* 2. Error State with Retry Button */}
+        {/* Error State */}
         {!loading && error && (
           <div className="empty-state card">
             <Icon name="x" size={24} />
+
             <p className="error-message">{error}</p>
-            <button onClick={fetchHackathons} className="btn btn-primary btn-small">
+
+            <button
+              onClick={fetchHackathons}
+              className="btn btn-primary btn-small"
+            >
               Retry
             </button>
           </div>
         )}
 
-        {/* 3. Empty State (No hackathons match) */}
+        {/* Empty State */}
         {!loading && !error && filtered.length === 0 && (
           <div className="empty-state card">
             <Icon name="search" size={22} />
@@ -222,22 +296,23 @@ export default function HackerHub() {
           </div>
         )}
 
-        {/* 4. Hackathon Grid */}
+        {/* Hackathon Grid */}
         {!loading && !error && filtered.length > 0 && (
           <>
             <div className="hackathon-grid">
               {currentHackathons.map((h) => (
                 <HackathonCard
-                  key={h.id || h.slug || h.name}
+                  key={h.id || h.slug || h.name || h.title}
                   hackathon={{
                     ...h,
+                    name: h.name || h.title,
                     status: getHackathonCategory(h),
                   }}
                 />
               ))}
             </div>
 
-            {/* Pagination Controls */}
+            {/* Pagination */}
             <div className="pagination">
               <button
                 type="button"
@@ -247,9 +322,11 @@ export default function HackerHub() {
               >
                 Previous
               </button>
+
               <span className="pagination-info">
                 Page {currentPage} of {totalPages}
               </span>
+
               <button
                 type="button"
                 onClick={handleNextPage}
@@ -262,18 +339,19 @@ export default function HackerHub() {
           </>
         )}
 
-        {/* API attribution */}
+        {/* API Attribution */}
         <p className="api-credit-notice">
           Live data provided by{' '}
           <a
-            href="https://hackalendar.com"
+            href="https://gtmhackathons.com"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Hackalendar
+            GTM Hackathons
           </a>
           .
         </p>
+
       </div>
     </div>
   );
