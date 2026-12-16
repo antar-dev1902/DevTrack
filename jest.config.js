@@ -7,7 +7,7 @@ export default {
   },
   testMatch: [
     '<rootDir>/tests/auth.test.js',
-    '<rootDir>/tests/skills.test.jsx',
+    '<rootDir>/tests/learningProgress.test.js',
     '<rootDir>/tests/hackathonPagination.test.js',
     '<rootDir>/tests/hackathons.test.js',
   ],
