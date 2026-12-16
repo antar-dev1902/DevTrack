@@ -8,20 +8,16 @@ import AuthProvider from './context/AuthProvider.jsx';
 import App from './App.jsx';
 import './styles/global.css';
 
-if (import.meta.env?.VITE_API_URL) {
-  globalThis.__DEVTRACK_API_URL__ = import.meta.env.VITE_API_URL.replace(/\/+$/, '');
-}
-
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Provider store={store}>
-      <LearningPreferencesProvider>
-        <AuthProvider>
+      <AuthProvider>
+        <LearningPreferencesProvider>
           <BrowserRouter>
             <App />
           </BrowserRouter>
-        </AuthProvider>
-      </LearningPreferencesProvider>
+        </LearningPreferencesProvider>
+      </AuthProvider>
     </Provider>
   </StrictMode>,
 );

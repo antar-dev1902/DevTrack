@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { AuthContext } from './AuthContext.js';
 import { useLocalStorage } from '../hooks/useLocalStorage.js';
-import { registerUserApi, loginUserApi } from '../services/authApi.js';
+import { registerUserApi, loginUserApi, endSession } from '../services/authApi.js';
 
 export default function AuthProvider({ children }) {
   const [user, setUser] = useLocalStorage('devtrack_current_user', null);
@@ -18,7 +18,7 @@ export default function AuthProvider({ children }) {
     } catch {
       return {
         success: false,
-        errors: { form: 'Unable to reach authentication server. Please ensure JSON Server is running on port 3001.' },
+        errors: { form: 'The login service is unavailable. Please wait a minute and try again.' },
       };
     } finally {
       setLoading(false);
@@ -36,7 +36,7 @@ export default function AuthProvider({ children }) {
     } catch {
       return {
         success: false,
-        errors: { form: 'Unable to reach authentication server. Please ensure JSON Server is running on port 3001.' },
+        errors: { form: 'The login service is unavailable. Please wait a minute and try again.' },
       };
     } finally {
       setLoading(false);
@@ -44,6 +44,7 @@ export default function AuthProvider({ children }) {
   }, [setUser]);
 
   const logout = useCallback(() => {
+    endSession();
     setUser(null);
     try {
       if (typeof window !== 'undefined' && window.localStorage) {

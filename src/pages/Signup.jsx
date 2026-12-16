@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
 import Icon from '../components/icons/ImageIcon.jsx';
+import { hosted } from '../services/api.js';
 import { useAuth } from '../context/AuthContext.js';
 import '../styles/login.css';
 
@@ -45,6 +46,12 @@ export default function Signup() {
           <p className="login-subtitle">
             Start tracking skills, projects, and XP. Fill in your details below to set up your personal profile.
           </p>
+
+          {hosted && (
+            <p className="login-subtitle">
+              Temporary demo. Use a test email and password. Accounts reset when the server sleeps.
+            </p>
+          )}
 
           <form className="login-form" onSubmit={handleSubmit} noValidate>
             {errors.form && (

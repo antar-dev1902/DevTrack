@@ -1,6 +1,19 @@
-import { apiClient } from './api.js';
+import { apiClient, hosted } from './api.js';
 import { normalizeEmail, registerUser, loginUser } from './authService.js';
 import { createUserProgress, fetchUserLearningPreferences } from './progressApi.js';
+
+// Only the local development server uses the original mock account endpoints.
+async function authenticate(path, form) {
+  const result = await apiClient.post(path, form);
+  if (result.success) localStorage.setItem('devtrack_demo_token', result.token);
+  return result;
+}
+
+export function endSession() {
+  if (!hosted) return;
+  apiClient.post('/logout', {}).catch(() => {});
+  localStorage.removeItem('devtrack_demo_token');
+}
 
 function toHex(bytes) {
   return Array.from(bytes)
@@ -32,6 +45,7 @@ async function hashPassword(password, salt) {
 }
 
 export async function registerUserApi({ name, email, password, confirmPassword }) {
+  if (hosted) return authenticate('/signup', { name, email, password, confirmPassword });
   const validation = registerUser({ name, email, password, confirmPassword }, []);
   if (!validation.success) {
     return validation;
@@ -75,6 +89,7 @@ export async function registerUserApi({ name, email, password, confirmPassword }
 }
 
 export async function loginUserApi({ email, password }) {
+  if (hosted) return authenticate('/login', { email, password });
   // Reuse authService field validation without touching authService.js
   const fieldCheck = loginUser({ email, password }, []);
   if (!fieldCheck.success && (fieldCheck.errors?.email || fieldCheck.errors?.password)) {
