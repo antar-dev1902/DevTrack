@@ -26,7 +26,6 @@ export default function Reviews() {
         <div className="reviews-panel">
           <header className="section-heading">
             <h2 id="reviews-title">A clearer path to your next skill.</h2>
-            <p>Sample testimonials for the DevTrack project demo.</p>
           </header>
 
           <div className="reviews-list">
@@ -40,7 +39,6 @@ export default function Reviews() {
                   <span className="review-avatar" aria-hidden="true">{review.initials}</span>
                   <div>
                     <strong>{review.name}</strong>
-                    <span className="review-role">{review.role}</span>
                   </div>
                 </figcaption>
               </figure>
