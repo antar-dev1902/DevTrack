@@ -1,11 +1,12 @@
 import { apiClient } from './api.js';
 import { DEFAULT_PREFERENCES } from '../context/learningPreferences.js';
 
-export async function createUserProgress(userId) {
+export async function createUserProgress(userId, projects) {
   return apiClient.post('/progress', {
     id: `prog-${userId}`,
     userId,
     completedSkillIds: [],
+    projects,
   });
 }
 

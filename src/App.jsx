@@ -27,8 +27,12 @@ export default function App() {
   useEffect(() => {
     if (typeof fetch !== 'function') return;
     if (userId) {
-      dispatch(loadUserProgress(userId));
-      dispatch(loadProjects());
+      const progress = dispatch(loadUserProgress(userId));
+      const projects = dispatch(loadProjects(userId));
+      return () => {
+        progress.abort();
+        projects.abort();
+      };
     } else {
       dispatch(resetProgress());
     }

@@ -71,19 +71,19 @@ export function restoreState(storage) {
       status: 'idle',
       error: null,
     },
-    projects: { items: restoreProjects(readJson(storage, 'devtrack_projects')), status: 'idle', error: null },
+    projects: { items: restoreProjects(activeUserId && readJson(storage, 'devtrack_projects_' + activeUserId)), status: 'idle', error: null },
   };
 }
 
 export function persistState(state, storage) {
   if (!storage) return;
   try {
-    const activeUserId = state.progress.activeUserId || getActiveUserId(storage);
+    const activeUserId = state.progress.activeUserId;
     if (activeUserId) {
       storage.setItem(`devtrack_skills_${activeUserId}`, JSON.stringify(state.progress.completedSkillIds));
       storage.setItem(`devtrack_xp_${activeUserId}`, JSON.stringify(selectTotalXp(state)));
+      storage.setItem('devtrack_projects_' + activeUserId, JSON.stringify(state.projects.items));
     }
-    storage.setItem('devtrack_projects', JSON.stringify(state.projects.items));
     storage.setItem('devtrack_data_version', '3');
   } catch {
     // Progress still works in memory when browser storage is unavailable.

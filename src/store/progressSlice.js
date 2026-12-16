@@ -71,6 +71,7 @@ const progressSlice = createSlice({
           : [];
       })
       .addCase(loadUserProgress.rejected, (state, action) => {
+        if (action.meta.aborted) return;
         state.status = 'failed';
         state.error = action.error?.message || 'Failed to load user progress.';
       })

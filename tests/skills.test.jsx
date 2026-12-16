@@ -6,7 +6,8 @@ import LearnRoadmap from '../src/pages/LearnRoadmap.jsx';
 import ContinueLearning from '../src/components/ContinueLearning.jsx';
 import LearningPreferencesProvider from '../src/context/LearningPreferencesProvider.jsx';
 import progressReducer from '../src/store/progressSlice.js';
-import projectsReducer from '../src/store/projectsSlice.js';
+import projectsReducer, { projectTaskToggled } from '../src/store/projectsSlice.js';
+import { selectCompletedProjectsCount, selectTotalXp } from '../src/store/selectors.js';
 
 let store;
 const targetDate = `${new Date().getFullYear() + 1}-01-01`;
@@ -17,10 +18,6 @@ beforeEach(() => {
     reducer: {
       progress: progressReducer,
       projects: projectsReducer,
-    },
-    preloadedState: {
-      progress: { completedSkillIds: [] },
-      projects: { items: [] },
     },
   });
 });
@@ -35,6 +32,28 @@ function renderPage(page, route = '/skills') {
     </Provider>
   );
 }
+
+describe('Dashboard XP', () => {
+  test('a new account has zero XP and no project tasks checked', () => {
+    const state = store.getState();
+    expect(state.projects.items.length).toBeGreaterThan(0);
+    for (const project of state.projects.items) {
+      expect(project.tasks.some((task) => task.completed)).toBe(false);
+    }
+    expect(selectCompletedProjectsCount(state)).toBe(0);
+    expect(selectTotalXp(state)).toBe(0);
+  });
+
+  test('only finishing the last task earns 100 project XP', () => {
+    const project = store.getState().projects.items[0];
+    for (const task of project.tasks) {
+      expect(selectTotalXp(store.getState())).toBe(0);
+      store.dispatch(projectTaskToggled({ projectId: project.id, taskId: task.id }));
+    }
+    expect(selectCompletedProjectsCount(store.getState())).toBe(1);
+    expect(selectTotalXp(store.getState())).toBe(100);
+  });
+});
 
 describe('Skills page', () => {
   test('selecting Backend displays its skills', () => {

@@ -1,5 +1,6 @@
 import { apiClient, hosted } from './api.js';
 import { normalizeEmail, registerUser, loginUser } from './authService.js';
+import initialProjects from '../data/projectsData.js';
 import { createUserProgress, fetchUserLearningPreferences } from './progressApi.js';
 
 // Only the local development server uses the original mock account endpoints.
@@ -82,7 +83,7 @@ export async function registerUserApi({ name, email, password, confirmPassword }
   });
 
   // Initialize user-specific progress at 0% and default learning preferences
-  await createUserProgress(savedUser.id);
+  await createUserProgress(savedUser.id, initialProjects);
   await fetchUserLearningPreferences(savedUser.id);
 
   return { success: true, user: savedUser };
