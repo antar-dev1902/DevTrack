@@ -1,6 +1,6 @@
 import { nanoid } from '@reduxjs/toolkit';
 import initialProjects from '../data/projectsData.js';
-import { defaultCompletedSkillIds, skills } from '../data/roadmapData.js';
+import { skills } from '../data/roadmapData.js';
 import { selectTotalXp } from './selectors.js';
 
 export function getBrowserStorage() {
@@ -51,26 +51,40 @@ function restoreProjects(value) {
   });
 }
 
+function getActiveUserId(storage) {
+  const currentUser = readJson(storage, 'devtrack_current_user');
+  return currentUser && typeof currentUser.id === 'string' ? currentUser.id : null;
+}
+
 export function restoreState(storage) {
-  const savedSkills = readJson(storage, 'devtrack_skills');
+  const activeUserId = getActiveUserId(storage);
+  const savedSkills = activeUserId ? readJson(storage, `devtrack_skills_${activeUserId}`) : null;
   const completedSkillIds = Array.isArray(savedSkills)
     ? [...new Set(savedSkills.filter((id) => typeof id === 'string' && Object.hasOwn(skills, id)))]
-    : [...defaultCompletedSkillIds];
+    : [];
 
   return {
-    progress: { completedSkillIds },
-    projects: { items: restoreProjects(readJson(storage, 'devtrack_projects')) },
+    progress: {
+      completedSkillIds,
+      activeUserId,
+      progressRecordId: activeUserId ? `prog-${activeUserId}` : null,
+      status: 'idle',
+      error: null,
+    },
+    projects: { items: restoreProjects(readJson(storage, 'devtrack_projects')), status: 'idle', error: null },
   };
 }
 
 export function persistState(state, storage) {
   if (!storage) return;
   try {
-    // Retain the original keys and valid saved data when migrating to Redux.
-    storage.setItem('devtrack_skills', JSON.stringify(state.progress.completedSkillIds));
+    const activeUserId = state.progress.activeUserId || getActiveUserId(storage);
+    if (activeUserId) {
+      storage.setItem(`devtrack_skills_${activeUserId}`, JSON.stringify(state.progress.completedSkillIds));
+      storage.setItem(`devtrack_xp_${activeUserId}`, JSON.stringify(selectTotalXp(state)));
+    }
     storage.setItem('devtrack_projects', JSON.stringify(state.projects.items));
-    storage.setItem('devtrack_xp', JSON.stringify(selectTotalXp(state)));
-    storage.setItem('devtrack_data_version', '2');
+    storage.setItem('devtrack_data_version', '3');
   } catch {
     // Progress still works in memory when browser storage is unavailable.
   }

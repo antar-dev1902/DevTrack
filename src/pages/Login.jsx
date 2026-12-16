@@ -11,16 +11,23 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const result = login({ email, password });
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    try {
+      const result = await login({ email, password });
 
-    if (result.success && result.user) {
-      const from = location.state?.from;
-      navigate(from ? `${from.pathname}${from.search}${from.hash}` : '/dashboard', { replace: true });
-    } else {
-      setErrors(result.errors || { form: 'Authentication failed. Please try again.' });
+      if (result.success && result.user) {
+        const from = location.state?.from;
+        navigate(from ? `${from.pathname}${from.search}${from.hash}` : '/dashboard', { replace: true });
+      } else {
+        setErrors(result.errors || { form: 'Authentication failed. Please try again.' });
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -86,8 +93,8 @@ export default function Login() {
               )}
             </div>
 
-            <button type="submit" className="btn btn-primary login-submit">
-              Log In
+            <button type="submit" className="btn btn-primary login-submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Logging In...' : 'Log In'}
               <Icon name="arrowRight" size={15} />
             </button>
           </form>

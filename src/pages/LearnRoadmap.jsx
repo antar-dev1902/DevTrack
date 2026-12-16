@@ -8,7 +8,7 @@ import SkillDetailsPanel from '../components/SkillDetailsPanel.jsx';
 import LearningGoalCard from '../components/LearningGoalCard.jsx';
 import { useLearningPreferences } from '../context/LearningPreferencesContext.js';
 import { selectCompletedSkillIds } from '../store/selectors.js';
-import { skillCompleted } from '../store/progressSlice.js';
+import { completeSkillAsync } from '../store/progressSlice.js';
 import { paths, skills, getPathStatuses, getPathProgress } from '../data/roadmapData.js';
 import '../styles/learnRoadmap.css';
 
@@ -84,7 +84,7 @@ export default function LearnRoadmap() {
             skillNumber={selectedPath.skillIds.indexOf(selectedSkillId) + 1}
             totalSkills={selectedPath.skillIds.length}
             isCompleted={completedSkillIds.includes(selectedSkillId)}
-            onComplete={() => selectedSkill && dispatch(skillCompleted(selectedSkill.id))}
+            onComplete={() => selectedSkill && dispatch(completeSkillAsync(selectedSkill.id))}
           />
         </div>
       </div>

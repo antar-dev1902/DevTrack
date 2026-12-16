@@ -1,0 +1,1399 @@
+{
+  "users": [
+    {
+      "id": "u-1",
+      "email": "antarjot@example.com",
+      "name": "Antarjot Singh",
+      "developerPath": "Frontend Developer",
+      "bio": "Learning by building — currently deep in React, working toward full-stack fluency one project at a time.",
+      "avatarInitials": "A",
+      "skills": [
+        "React",
+        "JavaScript",
+        "CSS",
+        "HTML",
+        "Node.js",
+        "Python"
+      ],
+      "hackathonsCount": 4,
+      "github": "https://github.com/",
+      "linkedin": "https://linkedin.com/"
+    },
+    {
+      "id": "u-2",
+      "email": "jordan@example.com",
+      "name": "Jordan Lee",
+      "developerPath": "Full Stack Developer",
+      "bio": "Full-stack builder passionate about React, Node.js, and cloud native architectures.",
+      "avatarInitials": "J",
+      "skills": [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "PostgreSQL",
+        "Docker"
+      ],
+      "hackathonsCount": 3,
+      "github": "https://github.com/",
+      "linkedin": "https://linkedin.com/"
+    },
+    {
+      "id": "u-3",
+      "email": "alex@example.com",
+      "name": "Alex Chen",
+      "developerPath": "Backend Developer",
+      "bio": "Specializing in high-throughput APIs, distributed systems, and database optimization.",
+      "avatarInitials": "A",
+      "skills": [
+        "Node.js",
+        "Python",
+        "Express",
+        "MongoDB",
+        "System Design"
+      ],
+      "hackathonsCount": 5,
+      "github": "https://github.com/",
+      "linkedin": "https://linkedin.com/"
+    },
+    {
+      "id": "u-4",
+      "email": "priya@example.com",
+      "name": "Priya Sharma",
+      "developerPath": "AI/ML Developer",
+      "bio": "Exploring neural networks, NLP, and deploying machine learning models into production apps.",
+      "avatarInitials": "P",
+      "skills": [
+        "Python",
+        "PyTorch",
+        "TensorFlow",
+        "DSA",
+        "FastAPI"
+      ],
+      "hackathonsCount": 2,
+      "github": "https://github.com/",
+      "linkedin": "https://linkedin.com/"
+    },
+    {
+      "id": "4Y8IuYSabXA",
+      "email": "gursaran3439@gmail.com",
+      "name": "Gursaranpreet Singh",
+      "developerPath": "Frontend Developer",
+      "bio": "Gursaranpreet Singh’s developer journey — learning and building on DevTrack.",
+      "avatarInitials": "G",
+      "skills": [
+        "React",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "hackathonsCount": 0,
+      "github": "https://github.com/",
+      "linkedin": "https://linkedin.com/"
+    },
+    {
+      "id": "b9lrvBDIIXA",
+      "email": "kartik12@gmail.com",
+      "name": "Kartik Kumar",
+      "developerPath": "Frontend Developer",
+      "bio": "Kartik Kumar’s developer journey — learning and building on DevTrack.",
+      "avatarInitials": "K",
+      "skills": [
+        "React",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "hackathonsCount": 0,
+      "github": "https://github.com/",
+      "linkedin": "https://linkedin.com/"
+    },
+    {
+      "id": "d7BjYGKJSP8",
+      "email": "antarjot12@gmail.com",
+      "name": "Antarjot Singh",
+      "developerPath": "Frontend Developer",
+      "bio": "Antarjot Singh’s developer journey — learning and building on DevTrack.",
+      "avatarInitials": "A",
+      "skills": [
+        "React",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "hackathonsCount": 0,
+      "github": "https://github.com/",
+      "linkedin": "https://linkedin.com/"
+    },
+    {
+      "id": "oyfemZ2qDtA",
+      "email": "gursaran39@gmail.com",
+      "name": "Gursaranpreet Singh",
+      "developerPath": "Frontend Developer",
+      "bio": "Gursaranpreet Singh’s developer journey — learning and building on DevTrack.",
+      "avatarInitials": "G",
+      "skills": [
+        "React",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "hackathonsCount": 0,
+      "github": "https://github.com/",
+      "linkedin": "https://linkedin.com/"
+    },
+    {
+      "id": "7_W-rOG5SPk",
+      "email": "simran12@gmail.com",
+      "name": "Simranpreet Kaur",
+      "developerPath": "Frontend Developer",
+      "bio": "Simranpreet Kaur’s developer journey — learning and building on DevTrack.",
+      "avatarInitials": "S",
+      "skills": [
+        "React",
+        "JavaScript",
+        "HTML",
+        "CSS"
+      ],
+      "hackathonsCount": 0,
+      "github": "https://github.com/",
+      "linkedin": "https://linkedin.com/"
+    }
+  ],
+  "credentials": [
+    {
+      "id": "tGO2sVjHhcw",
+      "userId": "b9lrvBDIIXA",
+      "email": "kartik12@gmail.com",
+      "salt": "33401d21a371c1583f9c113e75293bcf",
+      "passwordHash": "a99b9b0b2a2b293ca5c13a21710d34d16f3c80d5b3b407afa12eda87f8e4497d"
+    },
+    {
+      "id": "FSatjPSoTYs",
+      "userId": "d7BjYGKJSP8",
+      "email": "antarjot12@gmail.com",
+      "salt": "18aefe4fef45a05a8c7f8349c3ed7795",
+      "passwordHash": "1d0808dcf77f7e9821ecb0d45d56bdb547c8a8492e606566696d7b5321f79882"
+    },
+    {
+      "id": "opv2B6UM3cM",
+      "userId": "4Y8IuYSabXA",
+      "email": "gursaran3439@gmail.com",
+      "salt": "ca2b7a028d9e4e6792320ff74554196a",
+      "passwordHash": "9a52e9a3d1928a1afe4fcd467d8d768814f32c559d9d52bbb612dd8af9fbe30a"
+    },
+    {
+      "id": "BW8wmAJAwxM",
+      "userId": null,
+      "email": "usera_iso@example.com",
+      "salt": "4b1f216dbd578b0dd8ee6b2caeb686a2",
+      "passwordHash": "95f53419f05636ac93e896a6a1cf6ec39d29747fb5490530d86e58efa965d72b"
+    },
+    {
+      "id": "7Y71zAyxfik",
+      "userId": null,
+      "email": "userb_iso@example.com",
+      "salt": "de2a4517710fa28c1f95970b357e57c6",
+      "passwordHash": "ba71adc03f2a2e47430228dbb59bc8217b8a26d59b367a989460b8caa0629e7b"
+    },
+    {
+      "id": "5FCYhJGycws",
+      "userId": "oyfemZ2qDtA",
+      "email": "gursaran39@gmail.com",
+      "salt": "9ebd32a256abd2a649ab91183a32e50e",
+      "passwordHash": "f26065e7da5336721a33dcc515d45924f6f4965dbac29a3488fbf2a20a60a7ff"
+    },
+    {
+      "id": "nzFLmWYxXFw",
+      "userId": "7_W-rOG5SPk",
+      "email": "simran12@gmail.com",
+      "salt": "0856a01b342612b849ae796d747dcf3f",
+      "passwordHash": "52e2b6839d2e513ea55f2126634a8b390bcf648b74fdaa510eb02ca80ba83a4b"
+    }
+  ],
+  "projects": [
+    {
+      "id": "p1",
+      "name": "Personal Portfolio",
+      "description": "A responsive personal site to showcase who you are as a developer, built while learning the fundamentals of the web.",
+      "technologies": [
+        "HTML",
+        "CSS"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Semantic page structure",
+          "completed": true
+        },
+        {
+          "id": "t2",
+          "label": "Responsive layout",
+          "completed": true
+        },
+        {
+          "id": "t3",
+          "label": "Accessible navigation",
+          "completed": true
+        },
+        {
+          "id": "t4",
+          "label": "Deploy site",
+          "completed": true
+        }
+      ],
+      "learningObjective": "HTML & CSS fundamentals",
+      "nextStep": "Add a projects section"
+    },
+    {
+      "id": "p2",
+      "name": "Todo App",
+      "description": "A local todo list app used to practice DOM manipulation, event handling, and state without a framework.",
+      "technologies": [
+        "JavaScript",
+        "DOM",
+        "CSS"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Add / remove tasks",
+          "completed": true
+        },
+        {
+          "id": "t2",
+          "label": "Mark complete",
+          "completed": true
+        },
+        {
+          "id": "t3",
+          "label": "Persist with localStorage",
+          "completed": true
+        },
+        {
+          "id": "t4",
+          "label": "Polish UI",
+          "completed": true
+        }
+      ],
+      "learningObjective": "JavaScript & DOM manipulation",
+      "nextStep": "Refactor into React"
+    },
+    {
+      "id": "p3",
+      "name": "Landing Page Clone",
+      "description": "A pixel-focused clone of a real product landing page, built to practice layout precision and responsive design.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Build hero section",
+          "completed": true
+        },
+        {
+          "id": "t2",
+          "label": "Build pricing section",
+          "completed": true
+        },
+        {
+          "id": "t3",
+          "label": "Add responsive breakpoints",
+          "completed": true
+        },
+        {
+          "id": "t4",
+          "label": "Add scroll animations",
+          "completed": true
+        }
+      ],
+      "learningObjective": "Responsive layout & CSS animation",
+      "nextStep": "Ship a second variant"
+    },
+    {
+      "id": "p4",
+      "name": "CLI Todo Tool",
+      "description": "A small command-line todo manager built to practice control flow, data structures, and error handling outside the browser.",
+      "technologies": [
+        "Node.js",
+        "JavaScript"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Parse CLI arguments",
+          "completed": true
+        },
+        {
+          "id": "t2",
+          "label": "Read/write a local JSON file",
+          "completed": true
+        },
+        {
+          "id": "t3",
+          "label": "Add/list/complete commands",
+          "completed": true
+        },
+        {
+          "id": "t4",
+          "label": "Handle bad input gracefully",
+          "completed": true
+        }
+      ],
+      "learningObjective": "Programming fundamentals in practice",
+      "nextStep": "Add due dates"
+    },
+    {
+      "id": "p5",
+      "name": "Weather App",
+      "description": "A weather lookup app that consumes a public API and renders live conditions with React state and effects.",
+      "technologies": [
+        "React",
+        "API",
+        "CSS"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Project scaffold",
+          "completed": true
+        },
+        {
+          "id": "t2",
+          "label": "City search UI",
+          "completed": true
+        },
+        {
+          "id": "t3",
+          "label": "Loading & error states",
+          "completed": true
+        },
+        {
+          "id": "t4",
+          "label": "Connect weather API",
+          "completed": false
+        },
+        {
+          "id": "t5",
+          "label": "Add 5-day forecast",
+          "completed": false
+        }
+      ],
+      "learningObjective": "React state, effects, and API integration",
+      "nextStep": "Connect the live weather API"
+    },
+    {
+      "id": "p6",
+      "name": "Task Manager API",
+      "description": "A REST API for managing tasks and projects, used to practice backend routing, validation, and data modeling.",
+      "technologies": [
+        "Node.js",
+        "Express",
+        "REST API"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Project setup",
+          "completed": true
+        },
+        {
+          "id": "t2",
+          "label": "Basic routing",
+          "completed": true
+        },
+        {
+          "id": "t3",
+          "label": "Resource design",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Request validation",
+          "completed": false
+        }
+      ],
+      "learningObjective": "REST API design",
+      "nextStep": "Add request validation"
+    },
+    {
+      "id": "p7",
+      "name": "Habit Tracker",
+      "description": "A habit tracking dashboard with streaks and progress charts, built as a Next.js learning project.",
+      "technologies": [
+        "Next.js",
+        "React",
+        "Charts"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Define data model",
+          "completed": false
+        },
+        {
+          "id": "t2",
+          "label": "Build habit list UI",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Add streak tracking",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Add charts",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Next.js fundamentals",
+      "nextStep": "Set up the project and define the data model"
+    },
+    {
+      "id": "p8",
+      "name": "Full-Stack Blog with Auth",
+      "description": "A blog platform where users can sign up, log in, and publish posts — built to connect a React frontend to a real backend with authentication.",
+      "technologies": [
+        "React",
+        "API",
+        "Auth"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Build post feed UI",
+          "completed": true
+        },
+        {
+          "id": "t2",
+          "label": "Connect posts API",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Add login & signup flow",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Protect authenticated routes",
+          "completed": false
+        },
+        {
+          "id": "t5",
+          "label": "Handle auth errors",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Consuming APIs & auth flows end-to-end",
+      "nextStep": "Add login & signup flow"
+    },
+    {
+      "id": "p9",
+      "name": "Library Database & Admin Dashboard",
+      "description": "A book-lending admin dashboard backed by a relational database, built to practice schema design, joins, and indexing.",
+      "technologies": [
+        "SQL",
+        "Database Design"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Design the schema",
+          "completed": true
+        },
+        {
+          "id": "t2",
+          "label": "Write seed data",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Build borrower & book queries",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Add search with indexes",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Relational schema design & queries",
+      "nextStep": "Build borrower & book queries"
+    },
+    {
+      "id": "p10",
+      "name": "Auth System (Login & Sessions)",
+      "description": "A standalone login system implementing sessions and password hashing from scratch, to understand what auth libraries do under the hood.",
+      "technologies": [
+        "Node.js",
+        "Sessions",
+        "Security"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Hash & store passwords",
+          "completed": false
+        },
+        {
+          "id": "t2",
+          "label": "Build login/logout routes",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Implement session middleware",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Add a JWT-based alternative",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Sessions, JWTs, and password hashing",
+      "nextStep": "Hash & store passwords"
+    },
+    {
+      "id": "p11",
+      "name": "URL Shortener with Caching",
+      "description": "A URL shortening service that adds a caching layer, used to explore performance and scaling concepts hands-on.",
+      "technologies": [
+        "Node.js",
+        "Caching",
+        "System Design"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Build shorten & redirect routes",
+          "completed": false
+        },
+        {
+          "id": "t2",
+          "label": "Add an in-memory cache",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Add click analytics",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Write a load-balancing writeup",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Caching & load balancing fundamentals",
+      "nextStep": "Build shorten & redirect routes"
+    },
+    {
+      "id": "p12",
+      "name": "CI/CD Deployment Pipeline",
+      "description": "An automated pipeline that tests and deploys a sample app on every push, built to practice DevOps fundamentals.",
+      "technologies": [
+        "CI/CD",
+        "GitHub Actions",
+        "Monitoring"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Write automated tests",
+          "completed": false
+        },
+        {
+          "id": "t2",
+          "label": "Set up a CI workflow",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Auto-deploy on push",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Add basic uptime monitoring",
+          "completed": false
+        }
+      ],
+      "learningObjective": "CI/CD & monitoring basics",
+      "nextStep": "Write automated tests"
+    },
+    {
+      "id": "p13",
+      "name": "Python Data Analysis Toolkit",
+      "description": "A set of Python scripts that clean, analyze, and summarize a real dataset using NumPy and Pandas.",
+      "technologies": [
+        "Python",
+        "NumPy",
+        "Pandas"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Load & inspect a dataset",
+          "completed": true
+        },
+        {
+          "id": "t2",
+          "label": "Clean missing values",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Compute summary statistics",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Write reusable analysis functions",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Python data tooling & math foundations",
+      "nextStep": "Clean missing values"
+    },
+    {
+      "id": "p14",
+      "name": "DSA Problem Tracker",
+      "description": "A small app that logs which data structure & algorithm problems you've solved, tagged by pattern, to track interview prep deliberately.",
+      "technologies": [
+        "JavaScript",
+        "Algorithms"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Define problem/pattern data model",
+          "completed": false
+        },
+        {
+          "id": "t2",
+          "label": "Build add-problem form",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Tag by pattern (arrays, trees, DP)",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Add solved-count stats",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Practicing DSA patterns deliberately",
+      "nextStep": "Define problem/pattern data model"
+    },
+    {
+      "id": "p15",
+      "name": "ML Classifier: Spam Detector",
+      "description": "A spam-vs-not-spam email classifier trained with scikit-learn, used to practice the full machine learning modeling loop.",
+      "technologies": [
+        "Python",
+        "scikit-learn"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Prepare & vectorize text data",
+          "completed": false
+        },
+        {
+          "id": "t2",
+          "label": "Train a baseline classifier",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Evaluate precision & recall",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Tune and compare models",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Classification & model evaluation",
+      "nextStep": "Prepare & vectorize text data"
+    },
+    {
+      "id": "p16",
+      "name": "Image Classifier with Neural Network",
+      "description": "A neural network that classifies images into categories, built to understand how layers, weights, and training actually work.",
+      "technologies": [
+        "Python",
+        "Deep Learning"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Load & preprocess an image dataset",
+          "completed": false
+        },
+        {
+          "id": "t2",
+          "label": "Build a small neural network",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Train and track accuracy",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Try a CNN architecture",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Neural networks & CNNs",
+      "nextStep": "Load & preprocess an image dataset"
+    },
+    {
+      "id": "p17",
+      "name": "Model Deployment API",
+      "description": "A trained model served behind a REST API, with basic monitoring for when its predictions start drifting from reality.",
+      "technologies": [
+        "Python",
+        "API",
+        "MLOps"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Wrap a trained model in an API",
+          "completed": false
+        },
+        {
+          "id": "t2",
+          "label": "Add input validation",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Log predictions",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Add a simple drift check",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Model serving & monitoring",
+      "nextStep": "Wrap a trained model in an API"
+    },
+    {
+      "id": "p18",
+      "name": "Statistical Analysis Report",
+      "description": "A written analysis of a public dataset that tests a real hypothesis and models the relationship between two variables.",
+      "technologies": [
+        "Python",
+        "Statistics"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Compute descriptive statistics",
+          "completed": false
+        },
+        {
+          "id": "t2",
+          "label": "Run a hypothesis test",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Fit a regression model",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Write up the findings",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Hypothesis testing & regression",
+      "nextStep": "Compute descriptive statistics"
+    },
+    {
+      "id": "p19",
+      "name": "Data Cleaning Pipeline",
+      "description": "A repeatable pipeline that takes a messy raw dataset and turns it into something analysis-ready.",
+      "technologies": [
+        "Python",
+        "Pandas"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Audit the raw data for issues",
+          "completed": true
+        },
+        {
+          "id": "t2",
+          "label": "Handle missing values",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Fix inconsistent formatting",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Export a clean dataset",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Cleaning & reshaping real-world data",
+      "nextStep": "Handle missing values"
+    },
+    {
+      "id": "p20",
+      "name": "Interactive Data Dashboard",
+      "description": "A multi-chart dashboard that turns a dataset into something a stakeholder could actually act on.",
+      "technologies": [
+        "Python",
+        "Matplotlib",
+        "Seaborn"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Pick key metrics to visualize",
+          "completed": false
+        },
+        {
+          "id": "t2",
+          "label": "Build individual charts",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Lay out a dashboard view",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Add filtering",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Visualization & dashboard design",
+      "nextStep": "Pick key metrics to visualize"
+    },
+    {
+      "id": "p21",
+      "name": "Data Story Presentation",
+      "description": "A short presentation that turns an analysis into a narrative stakeholders can act on, not just a wall of charts.",
+      "technologies": [
+        "Storytelling",
+        "Presentation"
+      ],
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "Pick the core finding",
+          "completed": false
+        },
+        {
+          "id": "t2",
+          "label": "Structure the narrative",
+          "completed": false
+        },
+        {
+          "id": "t3",
+          "label": "Design supporting slides",
+          "completed": false
+        },
+        {
+          "id": "t4",
+          "label": "Practice the pitch",
+          "completed": false
+        }
+      ],
+      "learningObjective": "Framing analysis as a narrative",
+      "nextStep": "Pick the core finding"
+    }
+  ],
+  "progress": [
+    {
+      "id": "prog-u-1",
+      "userId": "u-1",
+      "completedSkillIds": [
+        "fe-html",
+        "fe-css",
+        "fe-js",
+        "be-fundamentals",
+        "be-databases",
+        "ai-python"
+      ]
+    },
+    {
+      "id": "x_13PH7ceV4",
+      "userId": null,
+      "completedSkillIds": []
+    },
+    {
+      "id": "08LYwKGyYdc",
+      "userId": null,
+      "completedSkillIds": []
+    },
+    {
+      "id": "gsAXySWhGEA",
+      "userId": "4Y8IuYSabXA",
+      "completedSkillIds": []
+    },
+    {
+      "id": "gQ5NH1M43_0",
+      "userId": "4Y8IuYSabXA",
+      "completedSkillIds": []
+    },
+    {
+      "id": "biHRPBd3VFM",
+      "userId": null,
+      "completedSkillIds": [
+        "fe-html",
+        "fe-css",
+        "fe-js",
+        "be-fundamentals",
+        "be-databases",
+        "ai-python"
+      ]
+    },
+    {
+      "id": "aqPv5Oo_U3k",
+      "userId": null,
+      "completedSkillIds": [
+        "fe-html"
+      ]
+    },
+    {
+      "id": "TXzYVMwx7IY",
+      "userId": "oyfemZ2qDtA",
+      "completedSkillIds": []
+    },
+    {
+      "id": "5oLf_gcGyzI",
+      "userId": "7_W-rOG5SPk",
+      "completedSkillIds": [
+        "fe-html",
+        "fe-css"
+      ]
+    }
+  ],
+  "learningPreferences": [
+    {
+      "id": "pref-u-1",
+      "userId": "u-1",
+      "preferredPathId": "frontend",
+      "goal": null
+    },
+    {
+      "id": "uOcAiuowd5o",
+      "userId": null,
+      "preferredPathId": "frontend",
+      "goal": null
+    },
+    {
+      "id": "ZxWPuEv2J5E",
+      "userId": null,
+      "preferredPathId": "frontend",
+      "goal": null
+    },
+    {
+      "id": "8dSPxfDugS0",
+      "userId": null,
+      "preferredPathId": "frontend",
+      "goal": null
+    },
+    {
+      "id": "k_IHe8m-ffY",
+      "userId": "oyfemZ2qDtA",
+      "preferredPathId": "frontend",
+      "goal": null
+    },
+    {
+      "id": "kGiL4aoT1sU",
+      "userId": "7_W-rOG5SPk",
+      "preferredPathId": "frontend",
+      "goal": null
+    }
+  ],
+  "hackathons": [
+    {
+      "id": "h1",
+      "name": "NASA Space Apps Challenge",
+      "categories": [
+        "AI/ML",
+        "Online"
+      ],
+      "description": "A global hackathon where teams use open NASA data to build solutions for challenges on Earth and in space.",
+      "website": "https://www.spaceappschallenge.org/",
+      "registrationUrl": "https://www.spaceappschallenge.org/",
+      "mode": "Online",
+      "deadline": "2026-11-15",
+      "eventDate": "2026-11-14 to 2026-11-15",
+      "prize": "Global recognition + regional prizes",
+      "teamSize": "1–6",
+      "themes": [
+        "Space",
+        "Climate",
+        "Open Data"
+      ],
+      "eligibility": "Open to all ages, worldwide.",
+      "importantDates": [
+        {
+          "label": "Registration opens",
+          "date": "2026-08-26"
+        },
+        {
+          "label": "Hacking begins",
+          "date": "2026-11-14"
+        },
+        {
+          "label": "Submissions due",
+          "date": "2026-11-15"
+        }
+      ],
+      "lastVerifiedAt": "2026-10-26"
+    },
+    {
+      "id": "h7",
+      "name": "CampusHack Offline",
+      "categories": [
+        "Web",
+        "Beginner Friendly"
+      ],
+      "description": "A 24-hour on-campus hackathon for students to build web projects together in person.",
+      "website": "https://mlh.io",
+      "registrationUrl": "https://mlh.io",
+      "mode": "In-Person",
+      "deadline": "2026-11-07",
+      "eventDate": "2026-11-07",
+      "prize": "Trophies + internship interviews",
+      "teamSize": "2–4",
+      "themes": [
+        "Campus Life",
+        "Web",
+        "Social Good"
+      ],
+      "eligibility": "Current students at participating campuses.",
+      "importantDates": [
+        {
+          "label": "Team sign-ups",
+          "date": "2026-11-01"
+        },
+        {
+          "label": "Event day",
+          "date": "2026-11-07"
+        }
+      ],
+      "lastVerifiedAt": "2026-10-26"
+    },
+    {
+      "id": "h8",
+      "name": "PayPal AI Hackathon",
+      "categories": [
+        "AI/ML",
+        "Web",
+        "Online"
+      ],
+      "description": "Global online hackathon challenging developers and builders to create new experiences using PayPal platforms and AI.",
+      "website": "https://devpost.com/hackathons",
+      "registrationUrl": "https://devpost.com/hackathons",
+      "mode": "Online",
+      "deadline": "2026-11-12",
+      "eventDate": "2026-11-12",
+      "prize": "$67,500 in cash prizes",
+      "teamSize": "1–4",
+      "themes": [
+        "AI Agents",
+        "Payments",
+        "Fintech"
+      ],
+      "eligibility": "Open to developers 18+ worldwide.",
+      "importantDates": [
+        {
+          "label": "Submissions due",
+          "date": "2026-11-12"
+        },
+        {
+          "label": "Judging period",
+          "date": "2026-12-01"
+        },
+        {
+          "label": "Winners announced",
+          "date": "2026-12-21"
+        }
+      ],
+      "lastVerifiedAt": "2026-10-26"
+    },
+    {
+      "id": "h9",
+      "name": "Kiroween 2026",
+      "categories": [
+        "Web",
+        "Online"
+      ],
+      "description": "Software innovation hackathon challenging developers to build digital experiences using emerging tech and revived systems.",
+      "website": "https://devpost.com/hackathons",
+      "registrationUrl": "https://devpost.com/hackathons",
+      "mode": "Online",
+      "deadline": "2026-12-04",
+      "eventDate": "2026-12-04",
+      "prize": "$100,000 in cash prizes",
+      "teamSize": "1–4",
+      "themes": [
+        "Emerging Tech",
+        "Web",
+        "Creative"
+      ],
+      "eligibility": "Open to all builders worldwide.",
+      "importantDates": [
+        {
+          "label": "Submissions due",
+          "date": "2026-12-04"
+        },
+        {
+          "label": "Winners announced",
+          "date": "2026-12-18"
+        }
+      ],
+      "lastVerifiedAt": "2026-10-26"
+    },
+    {
+      "id": "h10",
+      "name": "Build the Autodesk University 2027 Product",
+      "categories": [
+        "Hardware",
+        "Online"
+      ],
+      "description": "Hardware and IoT design challenge to prototype connected products with Arduino microcontrollers and sensors.",
+      "website": "https://www.hackster.io/contests",
+      "registrationUrl": "https://www.hackster.io/contests",
+      "mode": "Online",
+      "deadline": "2026-12-20",
+      "eventDate": "2026-12-20",
+      "prize": "Hardware kits + recognition",
+      "teamSize": "1–3",
+      "themes": [
+        "IoT",
+        "Robotics",
+        "Embedded Systems"
+      ],
+      "eligibility": "Open to developers and hardware makers worldwide.",
+      "importantDates": [
+        {
+          "label": "Submissions due",
+          "date": "2026-12-20"
+        }
+      ],
+      "lastVerifiedAt": "2026-10-26"
+    },
+    {
+      "id": "h2",
+      "name": "Global Web Jam",
+      "categories": [
+        "Web",
+        "Online"
+      ],
+      "description": "Build the most creative, functional web app you can in 48 hours using any stack you like.",
+      "website": "https://devpost.com/hackathons",
+      "registrationUrl": "https://devpost.com/hackathons",
+      "mode": "Online",
+      "deadline": "2026-09-12",
+      "eventDate": "2026-09-12 to 2026-09-14",
+      "prize": "$5,000 in prizes",
+      "teamSize": "1–4",
+      "themes": [
+        "Web",
+        "Productivity",
+        "Creativity"
+      ],
+      "eligibility": "Open to students and professionals.",
+      "importantDates": [
+        {
+          "label": "Kickoff",
+          "date": "2026-09-12"
+        },
+        {
+          "label": "Submissions due",
+          "date": "2026-09-14"
+        },
+        {
+          "label": "Winners announced",
+          "date": "2026-09-18"
+        }
+      ],
+      "lastVerifiedAt": "2026-10-26"
+    },
+    {
+      "id": "h3",
+      "name": "Open Source Sprint",
+      "categories": [
+        "Open Source",
+        "Beginner Friendly"
+      ],
+      "description": "A weekend sprint focused on making your first meaningful contribution to real open-source projects.",
+      "website": "https://firstcontributions.github.io/",
+      "registrationUrl": "https://firstcontributions.github.io/",
+      "mode": "Online",
+      "deadline": "2026-08-22",
+      "eventDate": "2026-08-22 to 2026-08-24",
+      "prize": "Swag + maintainer mentorship",
+      "teamSize": "1 (solo, with mentors)",
+      "themes": [
+        "Open Source",
+        "Documentation",
+        "Tooling"
+      ],
+      "eligibility": "Beginners welcome — no prior OSS experience required.",
+      "importantDates": [
+        {
+          "label": "Kickoff call",
+          "date": "2026-08-22"
+        },
+        {
+          "label": "PRs due",
+          "date": "2026-08-24"
+        }
+      ],
+      "lastVerifiedAt": "2026-10-26"
+    },
+    {
+      "id": "h4",
+      "name": "IoT Builders Hackathon",
+      "categories": [
+        "Hardware"
+      ],
+      "description": "Design and prototype connected hardware projects — sensors, microcontrollers, and real-world devices.",
+      "website": "https://www.hackster.io/contests",
+      "registrationUrl": "https://www.hackster.io/contests",
+      "mode": "In-Person",
+      "deadline": "2026-10-03",
+      "eventDate": "2026-10-03",
+      "prize": "$3,000 + hardware kits",
+      "teamSize": "2–5",
+      "themes": [
+        "IoT",
+        "Robotics",
+        "Embedded Systems"
+      ],
+      "eligibility": "Open to university students with a valid student ID.",
+      "importantDates": [
+        {
+          "label": "Team registration",
+          "date": "2026-09-28"
+        },
+        {
+          "label": "Event day",
+          "date": "2026-10-03"
+        }
+      ],
+      "lastVerifiedAt": "2026-10-26"
+    },
+    {
+      "id": "h5",
+      "name": "Beginner's First Hack",
+      "categories": [
+        "Beginner Friendly",
+        "Online"
+      ],
+      "description": "Never hacked before? This event is built for you — mentors, workshops, and low-pressure team formation.",
+      "website": "https://mlh.io/seasons/2026/events",
+      "registrationUrl": "https://mlh.io/seasons/2026/events",
+      "mode": "Online",
+      "deadline": "2026-08-20",
+      "eventDate": "2026-08-20",
+      "prize": "Prizes + certificates",
+      "teamSize": "1–4",
+      "themes": [
+        "Beginner Track",
+        "Learning"
+      ],
+      "eligibility": "Designed for first-time hackathon participants.",
+      "importantDates": [
+        {
+          "label": "Onboarding workshop",
+          "date": "2026-08-19"
+        },
+        {
+          "label": "Hack day",
+          "date": "2026-08-20"
+        }
+      ],
+      "lastVerifiedAt": "2026-10-26"
+    },
+    {
+      "id": "h6",
+      "name": "AI Agents Hackathon",
+      "categories": [
+        "AI/ML"
+      ],
+      "description": "Build autonomous AI agents that can plan, use tools, and complete real tasks end to end.",
+      "website": "https://devpost.com/hackathons?themes[]=Artificial+Intelligence",
+      "registrationUrl": "https://devpost.com/hackathons?themes[]=Artificial+Intelligence",
+      "mode": "Online",
+      "deadline": "2026-09-25",
+      "eventDate": "2026-09-25 to 2026-10-02",
+      "prize": "$10,000 in API credits + cash",
+      "teamSize": "1–4",
+      "themes": [
+        "AI Agents",
+        "LLMs",
+        "Automation"
+      ],
+      "eligibility": "Open to all developers 16+.",
+      "importantDates": [
+        {
+          "label": "Applications close",
+          "date": "2026-09-20"
+        },
+        {
+          "label": "Build week starts",
+          "date": "2026-09-25"
+        },
+        {
+          "label": "Demo day",
+          "date": "2026-10-02"
+        }
+      ],
+      "lastVerifiedAt": "2026-10-26"
+    }
+  ],
+  "leaderboard": [
+    {
+      "id": "1",
+      "name": "Rahul Sharma",
+      "xp": 1250
+    },
+    {
+      "id": "3",
+      "name": "Aman Verma",
+      "xp": 650
+    },
+    {
+      "id": "4",
+      "name": "Japneet Kaur",
+      "xp": 520
+    },
+    {
+      "id": "5",
+      "name": "Harpreet Singh",
+      "xp": 450
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

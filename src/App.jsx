@@ -1,4 +1,9 @@
+import { useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { loadProjects } from './store/projectsSlice.js';
+import { loadUserProgress, resetProgress } from './store/progressSlice.js';
+import { useAuth } from './context/AuthContext.js';
 import Navbar from './components/Navbar.jsx';
 import Footer from './components/Footer.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
@@ -15,6 +20,20 @@ import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
 
 export default function App() {
+  const dispatch = useDispatch();
+  const { user } = useAuth();
+  const userId = user?.id || null;
+
+  useEffect(() => {
+    if (typeof fetch !== 'function') return;
+    if (userId) {
+      dispatch(loadUserProgress(userId));
+      dispatch(loadProjects());
+    } else {
+      dispatch(resetProgress());
+    }
+  }, [dispatch, userId]);
+
   return (
     <>
       <Navbar />

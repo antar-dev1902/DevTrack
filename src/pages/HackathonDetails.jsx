@@ -1,12 +1,45 @@
+import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Icon from '../components/icons/ImageIcon.jsx';
 import hackathonsData from '../data/hackathonsData.js';
+import { fetchHackathonById } from '../services/hackathonsApi.js';
 import { daysRemaining, getHackathonStatus } from '../utils/hackathonUtils.js';
 import '../styles/hackerHub.css';
 
 export default function HackathonDetails() {
   const { id } = useParams();
-  const hackathon = hackathonsData.find((h) => h.id === id);
+  const [hackathon, setHackathon] = useState(() => hackathonsData.find((h) => h.id === id) || null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    fetchHackathonById(id)
+      .then((data) => {
+        if (active && data) setHackathon(data);
+      })
+      .catch(() => {
+        if (active) {
+          setHackathon((prev) => prev || hackathonsData.find((h) => h.id === id) || null);
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [id]);
+
+  if (loading && !hackathon) {
+    return (
+      <div className="container section">
+        <div className="empty-state card">
+          <p>Loading hackathon details...</p>
+        </div>
+      </div>
+    );
+  }
 
   if (!hackathon) {
     return (

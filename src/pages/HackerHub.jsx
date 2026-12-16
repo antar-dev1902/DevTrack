@@ -3,6 +3,7 @@ import Icon from '../components/icons/ImageIcon.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import FilterBar from '../components/FilterBar.jsx';
 import HackathonCard from '../components/HackathonCard.jsx';
+import { fetchHackathons as fetchLocalHackathons } from '../services/hackathonsApi.js';
 import '../styles/hackerHub.css';
 
 // Public Hackalendar API endpoint (configurable via .env)
@@ -56,7 +57,12 @@ export default function HackerHub() {
 
       setHackathons(list);
     } catch {
-      setError('Unable to load live hackathons. Please check your internet connection.');
+      try {
+        const localHackathons = await fetchLocalHackathons();
+        setHackathons(Array.isArray(localHackathons) ? localHackathons : []);
+      } catch {
+        setError('Unable to load live hackathons. Please check your internet connection or JSON Server.');
+      }
     } finally {
       setLoading(false);
     }

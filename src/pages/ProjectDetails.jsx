@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectProjects } from '../store/selectors.js';
-import { projectUpdated, projectDeleted, projectTaskToggled } from '../store/projectsSlice.js';
+import { updateProjectAsync, deleteProjectAsync, toggleProjectTaskAsync } from '../store/projectsSlice.js';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import Icon from '../components/icons/ImageIcon.jsx';
 import ProgressBar from '../components/ProgressBar.jsx';
@@ -44,14 +44,18 @@ export default function ProjectDetails() {
   const doneCount = project.tasks.filter((t) => t.completed).length;
   const currentTask = project.tasks.find((t) => !t.completed);
 
-  const handleSave = (data) => {
-    dispatch(projectUpdated({ id: project.id, changes: data }));
-    setEditing(false);
+  const handleSave = async (data) => {
+    const action = await dispatch(updateProjectAsync({ id: project.id, changes: data }));
+    if (updateProjectAsync.fulfilled.match(action)) {
+      setEditing(false);
+    }
   };
 
-  const handleDelete = () => {
-    dispatch(projectDeleted(project.id));
-    navigate('/projects');
+  const handleDelete = async () => {
+    const action = await dispatch(deleteProjectAsync(project.id));
+    if (deleteProjectAsync.fulfilled.match(action)) {
+      navigate('/projects');
+    }
   };
 
   return (
@@ -103,7 +107,7 @@ export default function ProjectDetails() {
             {project.tasks.length > 0 ? (
               <ul className="task-list-interactive">
                 {project.tasks.map((t) => (
-                  <ProjectTask key={t.id} task={t} onToggle={() => dispatch(projectTaskToggled({ projectId: project.id, taskId: t.id }))} />
+                  <ProjectTask key={t.id} task={t} onToggle={() => dispatch(toggleProjectTaskAsync({ projectId: project.id, taskId: t.id }))} />
                 ))}
               </ul>
             ) : (

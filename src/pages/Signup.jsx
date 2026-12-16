@@ -13,16 +13,23 @@ export default function Signup() {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const result = signup({ name, email, password, confirmPassword });
+    if (isSubmitting) return;
+    setIsSubmitting(true);
+    try {
+      const result = await signup({ name, email, password, confirmPassword });
 
-    if (result.success && result.user) {
-      const from = location.state?.from;
-      navigate(from ? `${from.pathname}${from.search}${from.hash}` : '/dashboard', { replace: true });
-    } else {
-      setErrors(result.errors || { form: 'Registration failed. Please check your information.' });
+      if (result.success && result.user) {
+        const from = location.state?.from;
+        navigate(from ? `${from.pathname}${from.search}${from.hash}` : '/dashboard', { replace: true });
+      } else {
+        setErrors(result.errors || { form: 'Registration failed. Please check your information.' });
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -130,8 +137,8 @@ export default function Signup() {
               )}
             </div>
 
-            <button type="submit" className="btn btn-primary login-submit">
-              Create Account
+            <button type="submit" className="btn btn-primary login-submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Creating Account...' : 'Create Account'}
               <Icon name="arrowRight" size={15} />
             </button>
           </form>

@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { selectProjects } from '../store/selectors.js';
-import { projectAdded } from '../store/projectsSlice.js';
+import { createProjectAsync } from '../store/projectsSlice.js';
 import Icon from '../components/icons/ImageIcon.jsx';
 import SearchBar from '../components/SearchBar.jsx';
 import FilterBar from '../components/FilterBar.jsx';
@@ -20,6 +20,8 @@ const ITEMS_PER_PAGE = 6;
 
 export default function Projects() {
   const projects = useSelector(selectProjects);
+  const projectsStatus = useSelector((state) => state.projects.status);
+  const projectsError = useSelector((state) => state.projects.error);
   const dispatch = useDispatch();
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState('All');
@@ -57,9 +59,11 @@ export default function Projects() {
     setCurrentPage(1);
   };
 
-  const handleSave = (data) => {
-    dispatch(projectAdded(data));
-    setModalOpen(false);
+  const handleSave = async (data) => {
+    const action = await dispatch(createProjectAsync(data));
+    if (createProjectAsync.fulfilled.match(action)) {
+      setModalOpen(false);
+    }
   };
 
   return (
@@ -84,6 +88,18 @@ export default function Projects() {
           <div className="projects-toolbar">
             <SearchBar value={query} onChange={handleQueryChange} placeholder="Search projects..." />
             <FilterBar options={filterOptions} active={status} onChange={handleStatusChange} />
+          </div>
+        )}
+
+        {projectsStatus === 'loading' && projects.length === 0 && (
+          <div className="empty-state card">
+            <p>Loading projects...</p>
+          </div>
+        )}
+
+        {projectsError && (
+          <div className="empty-state card" role="alert">
+            <p>{projectsError}</p>
           </div>
         )}
 
