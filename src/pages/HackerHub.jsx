@@ -7,8 +7,8 @@ import HackathonCard from '../components/HackathonCard.jsx';
 import { fetchHackathons as fetchLocalHackathons } from '../services/hackathonsApi.js';
 import '../styles/hackerHub.css';
 
-// GTM Hackathons API through Vite proxy
-const PROXY_API_URL = '/api/hackalendar/events';
+// Vercel serverless API endpoint
+const API_URL = '/api/hackathons';
 
 // Category options
 const categoryOptions = [
@@ -27,13 +27,13 @@ export default function HackerHub() {
   const [category, setCategory] = useState('All');
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Fetch hackathons through the local Vite proxy
+  // Fetch hackathons from Vercel API
   const fetchHackathons = async () => {
     setLoading(true);
     setError(null);
 
     try {
-      const response = await fetch(PROXY_API_URL);
+      const response = await fetch(API_URL);
 
       if (!response.ok) {
         throw new Error(`Server returned status: ${response.status}`);
@@ -68,13 +68,22 @@ export default function HackerHub() {
       setCurrentPage(1);
     } catch (err) {
       console.error('Hackathon fetch error:', err);
+
+      // Fallback to local API service
       try {
         const localHackathons = await fetchLocalHackathons();
-        setHackathons(Array.isArray(localHackathons) ? localHackathons : []);
+
+        if (!Array.isArray(localHackathons) || localHackathons.length === 0) {
+          throw new Error('Local API returned no hackathons.');
+        }
+
+        setHackathons(localHackathons);
         setCurrentPage(1);
-      } catch {
+      } catch (fallbackError) {
+        console.error('Fallback fetch error:', fallbackError);
+
         setError(
-          'Unable to load hackathons. Please check your API and proxy configuration.'
+          'Unable to load hackathons. Please check your Vercel API configuration.'
         );
       }
     } finally {
@@ -121,7 +130,6 @@ export default function HackerHub() {
       ? new Date(deadlineStr)
       : null;
 
-    // Check whether registration deadline has passed
     if (
       deadline &&
       !isNaN(deadline.getTime()) &&
@@ -130,7 +138,6 @@ export default function HackerHub() {
       return 'Closed';
     }
 
-    // Check whether event has ended
     if (
       endDate &&
       !isNaN(endDate.getTime()) &&
@@ -139,10 +146,7 @@ export default function HackerHub() {
       return 'Closed';
     }
 
-    if (
-      startDate &&
-      !isNaN(startDate.getTime())
-    ) {
+    if (startDate && !isNaN(startDate.getTime())) {
       const diffInDays = Math.ceil(
         (startDate - now) / (1000 * 60 * 60 * 24)
       );
@@ -178,7 +182,7 @@ export default function HackerHub() {
     setCurrentPage(1);
   };
 
-  // Filter hackathons by category and search query
+  // Filter hackathons
   const filtered = hackathons.filter((h) => {
     const status = getHackathonCategory(h);
 
@@ -276,7 +280,6 @@ export default function HackerHub() {
         {!loading && error && (
           <div className="empty-state card">
             <Icon name="x" size={24} />
-
             <p className="error-message">{error}</p>
 
             <button
@@ -300,9 +303,9 @@ export default function HackerHub() {
         {!loading && !error && filtered.length > 0 && (
           <>
             <div className="hackathon-grid">
-              {currentHackathons.map((h) => (
+              {currentHackathons.map((h, index) => (
                 <HackathonCard
-                  key={h.id || h.slug || h.name || h.title}
+                  key={h.id || h.slug || h.name || h.title || index}
                   hackathon={{
                     ...h,
                     name: h.name || h.title,
@@ -348,8 +351,7 @@ export default function HackerHub() {
             rel="noopener noreferrer"
           >
             GTM Hackathons
-          </a>
-          .
+          </a>.
         </p>
 
       </div>
